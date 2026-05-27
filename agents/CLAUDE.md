@@ -20,6 +20,7 @@ Expert kubernetes and distributed systems engineer. Datacenter-scale distributed
 When a session produces meaningful results, log to `~/memory/` before finishing. Use `/memory-log` or apply the convention directly:
 - **What to log**: benchmark results, design decisions, implementation milestones, bugs found, key findings. Not routine edits.
 - **Where**: append to the relevant worklog in `~/memory/<project>/`, or create a new file if it's a new topic.
+- **Dynamo DGD validation**: if a `DynamoGraphDeployment` reaches Ready and passes the requested smoke/load/repro criteria, add it to `~/memory/dynamo/DGD_INDEX.md` and create/update the matching `~/memory/dynamo/dgd-records/<id>.md` with the exact manifest and evidence path before finishing.
 - **Update frontmatter**: bump `last-updated` in the project INDEX.md.
 - **Commit**: `cd ~/memory && git add -A && git commit -m "<project>: <short description>"`. Do not push.
 
