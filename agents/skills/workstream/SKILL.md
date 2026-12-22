@@ -58,12 +58,13 @@ Run this at a milestone: a PR opened or merged, a decision, a result, or a block
 
 ### start-week
 
-1. Read each active workstream page and its log entries from the past week.
+1. Read each active and paused workstream page and its log entries from the past week.
 2. Rebuild the table in `workstreams/INDEX.md` from the frontmatter.
 3. Reply with `templates/WEEK.md` filled in, for Thomas to paste into the Google Doc:
    - Candidate outcomes from `next` and `doing` items. Suggest at most 5, and say which you'd cut first.
    - Follow-ups due this week, and `waiting` items with no date.
    - `decide` items, and `proposed` items to accept or drop.
+   - Every paused workstream, with its owner, next milestone and what changed on its open items since last week. Check their live state, and list it even if nothing changed.
 
 ### end-week
 
