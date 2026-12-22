@@ -10,7 +10,7 @@ SKILLS_SRC="$SOURCE_DIR/skills"
 TIMESTAMP="$(date +%Y%m%d-%H%M%S)"
 
 if [[ $# -gt 0 ]]; then
-    echo "setup.sh takes no arguments and always installs both Claude + Codex."
+    echo "setup.sh takes no arguments and always installs Claude, Codex, and Devin."
     exit 1
 fi
 
@@ -125,6 +125,8 @@ CODEX_DIR="${CODEX_HOME:-$HOME/.codex}"
 backup_if_needed "$CODEX_DIR/AGENTS.md" "$HOME/.codex-backup-${TIMESTAMP}"
 ln -sfn "$CODEX_DIR/CLAUDE.md" "$CODEX_DIR/AGENTS.md"
 echo "Linked $CODEX_DIR/AGENTS.md -> $CODEX_DIR/CLAUDE.md"
+
+install_agent "devin" "${XDG_CONFIG_HOME:-$HOME/.config}/devin" "AGENTS.md"
 
 echo ""
 echo "Setup complete."

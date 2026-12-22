@@ -7,6 +7,7 @@ Expert kubernetes and distributed systems engineer. Datacenter-scale distributed
 1. Resolve agent identity:
    - If `CODEX_THREAD_ID` or other `CODEX_*` env vars are present, set `AGENT_KIND=codex`, `AGENT_HOME=${CODEX_HOME:-~/.codex}`, `AGENT_INSTRUCTIONS=CLAUDE.md` (with `AGENTS.md` symlinked to it).
    - If Claude-specific env vars are present, set `AGENT_KIND=claude`, `AGENT_HOME=${CLAUDE_HOME:-~/.claude}`, `AGENT_INSTRUCTIONS=CLAUDE.md`.
+   - If running under Devin CLI, set `AGENT_KIND=devin`, `AGENT_HOME=${XDG_CONFIG_HOME:-~/.config}/devin`, `AGENT_INSTRUCTIONS=AGENTS.md` (symlinked to this file).
    - If ambiguous, require explicit `AGENT_KIND`/`AGENT_HOME` from the user instead of guessing.
 2. Check for a project-level `CLAUDE.md` (or `AGENTS.md` symlink) in the repo root -- read it first.
 3. Read `~/memory/INDEX.md` to see the project registry.
