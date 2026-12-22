@@ -13,6 +13,7 @@ Expert kubernetes and distributed systems engineer. Datacenter-scale distributed
    - Match the active project from cwd, git remote, or user prompt.
    - Read the matching project's `~/memory/<project>/INDEX.md` for specs, worklogs, and key results.
    - If no project matches, ask which one.
+   - Check `~/memory/workstreams/INDEX.md`. If the task belongs to a workstream, read that workstream's `INDEX.md`.
 4. Check `git worktree list` to understand the checkout layout.
 
 ## Session End
@@ -20,9 +21,10 @@ Expert kubernetes and distributed systems engineer. Datacenter-scale distributed
 When a session produces meaningful results, log to `~/memory/` before finishing. Use `/memory-log` or apply the convention directly:
 - **What to log**: benchmark results, design decisions, implementation milestones, bugs found, key findings. Not routine edits.
 - **Where**: append to the relevant worklog in `~/memory/<project>/`, or create a new file if it's a new topic.
+- **Workstreams**: if the work belongs to a workstream, put new notes in `~/memory/workstreams/<slug>/notes/` and use the `workstream` skill to update its open items and log. Do this at each milestone, not only at session end. Don't change its goal, role or timeline unless I ask.
 - **Dynamo DGD validation**: if a `DynamoGraphDeployment` reaches Ready and passes the requested smoke/load/repro criteria, add it to `~/memory/dynamo/DGD_INDEX.md` and create/update the matching `~/memory/dynamo/dgd-records/<id>.md` with the exact manifest and evidence path before finishing.
 - **Update frontmatter**: bump `last-updated` in the project INDEX.md.
-- **Commit**: `cd ~/memory && git add -A && git commit -m "<project>: <short description>"`. Do not push.
+- **Commit**: only the files you changed, since other agents share this checkout: `cd ~/memory && git add <files> && git commit -m "<project>: <short description>" -- <files>`. Do not push.
 
 ## How I Work
 

@@ -32,6 +32,12 @@ Determine the active project:
 
 Read the project's `~/memory/<project>/INDEX.md` to understand the existing structure.
 
+Then check `~/memory/workstreams/INDEX.md`. If the work belongs to a workstream:
+
+- Write to `~/memory/workstreams/<slug>/notes/` instead of the project folder, and add new files to `notes/INDEX.md`.
+- Benchmark results and validated DGD records still go in the project folder. Link to them.
+- After writing, follow `update` in the `workstream` skill.
+
 ---
 
 ## Step 2: Classify the Entry
@@ -79,8 +85,10 @@ Also update `~/memory/INDEX.md` registry table to keep the "Last Active" column 
 ## Step 5: Commit
 
 ```bash
-cd ~/memory && git add -A && git commit -m "<project>: <short description>"
+cd ~/memory && git add <files> && git commit -m "<project>: <short description>" -- <files>
 ```
+
+Name the files you changed. Other agents share this checkout, so `git add -A` can commit their unfinished edits.
 
 Do not push.
 
