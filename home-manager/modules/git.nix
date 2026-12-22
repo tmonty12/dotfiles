@@ -36,7 +36,6 @@
       gpg = {
         format = "ssh";
       } // lib.optionalAttrs useForwardedSshAgent {
-        ssh.defaultKeyCommand = "${config.home.homeDirectory}/.local/bin/git-ssh-default-key-command";
         ssh.program = "${config.home.homeDirectory}/.local/bin/git-ssh-keygen";
       };
       
@@ -45,8 +44,11 @@
           insteadOf = "https://github.com/";
         };
       };
-    } // lib.optionalAttrs (!useForwardedSshAgent) {
-      user.signingkey = "~/.ssh/id_rsa.pub";
+
+      # Always name the key. Otherwise git signs with the first key in the
+      # agent, which can be a Teleport certificate, and publishes it.
+      user.signingkey =
+        if useForwardedSshAgent then "~/.ssh/github.pub" else "~/.ssh/id_rsa.pub";
     };
     
     # Basic ignore patterns
@@ -82,17 +84,6 @@
         export SSH_AUTH_SOCK="$HOME/.ssh/agent.sock"
       fi
       exec ${pkgs.openssh}/bin/ssh-keygen "$@"
-    '';
-  };
-
-  home.file.".local/bin/git-ssh-default-key-command" = lib.mkIf useForwardedSshAgent {
-    executable = true;
-    text = ''
-      #!/bin/sh
-      if [ -S "$HOME/.ssh/agent.sock" ]; then
-        export SSH_AUTH_SOCK="$HOME/.ssh/agent.sock"
-      fi
-      exec ${pkgs.openssh}/bin/ssh-add -L
     '';
   };
 }

@@ -24,7 +24,9 @@
         hostname = "github.com";
         user = "git";
       } // lib.optionalAttrs useForwardedSshAgent {
-        identitiesOnly = false;
+        # Public half only. It selects the matching key in the forwarded agent.
+        identityFile = "~/.ssh/github.pub";
+        identitiesOnly = true;
         addKeysToAgent = "no";
       } // lib.optionalAttrs (!useForwardedSshAgent) {
         identityFile = "~/.ssh/id_rsa";
@@ -32,6 +34,11 @@
         addKeysToAgent = "yes";
       };
     };
+  };
+
+  # Public key for GitHub login and commit signing on forwarded-agent hosts.
+  home.file.".ssh/github.pub" = lib.mkIf useForwardedSshAgent {
+    text = "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQCXE4QJR5sPcgatD8EIJNSO9QETcds9gHua27KtUTL3AIgJE1/+S/dZ/splh67MK7/kxp7Iy6O7vzx6CaPqFlWXQjZ+gz3kEqALo3+2zKHBX9QIdADdN5Hn1poTQgQw+fhqeF1lMvQSOBExZQvdgLUNJ1QsOAN0F+QO6c8mfdP/oBheg/rj+IAG4u48yDecGiyNEBB5Gy0+8AzJOZ9qKnnVw69UVNE9ZRLJMc0bO1fKIk1uEyLWp03QfZCsjhK7kYtWzA0qb4MrL/EXjyaLU0XPrFYhjM6paML/z0Po88YnQ92E340EIC8AijfUh/qzUSeo10l74qqu+qse+7ryJFMeY36DMwo66u0ICD7v7UwIoVWmHMEmEI1ksGZI+r9oHamRAxIFf47ZbunAZyQA6EqULNrDlSA+Em8Ub9CCo8aDkt5GAG8ImABwz7L6x7bahoM+g11WeCJyALeELXYZk4oPeuqHLF5kKWOaPA4DpiZSremcway091pezqWwIoAVr32vYUnAEh0y3p2EgI89Kc/mgtegCFQJYBqkq8FwxRGZ9pc52xjliEca6GL9wCre3o4L+ulEIosWi0GG1nh1Q3qq73YWKn0yJWNCW9Huq8SKaW/W8ECB09WzkDt4pHXhY0s2U9hITrVhWt2GvZOlJ3Xx0gfe2WDmjqh4W6v5I6SKBw== tjmontfort12@gmail.com\n";
   };
 
   # Ensure SSH control socket directory exists
